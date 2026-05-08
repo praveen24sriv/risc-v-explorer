@@ -1,0 +1,15 @@
+{
+  "name": "risc-v-explorer",
+  "version": "1.0.0",
+  "description": "RISC-V Instruction Set Explorer — LFX Mentorship Coding Challenge",
+  "type": "module",
+  "main": "explorer.js",
+  "scripts": {
+    "start": "node explorer.js",
+    "test": "node explorer.test.js",
+    "explore": "node explorer.js",
+    "explore:tier1": "node -e \"import('./explorer.js').then(m => m.default)\"" 
+  },
+  "author": "Praveen Raj Srivastav",
+  "license": "ISC"
+}
