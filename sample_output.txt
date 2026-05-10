@@ -1,0 +1,352 @@
+
+  RISC-V Instruction Set Explorer
+  LFX Mentorship Coding Challenge
+
+  Running Tier 1: Instruction Set Parsing...
+
+═════════════════════════════════════════════════════════════════
+  TIER 1: RISC-V Extension Summary Table
+═════════════════════════════════════════════════════════════════
+  Extension Tag                Count    Example Mnemonic
+─────────────────────────────────────────────────────────────────
+  rv_a                         11       AMOADD_W
+  rv_c                         23       C_ADD
+  rv_c_d                       4        C_FLD
+  rv_d                         26       FADD_D
+  rv_d_zfa                     8        FCVTMOD_W_D
+  rv_d_zfhmin                  2        FCVT_D_H
+  rv_f                         26       FADD_S
+  rv_f_zfa                     7        FLEQ_S
+  rv_h                         13       HFENCE_GVMA
+  rv_i                         37       ADD
+  rv_m                         8        DIV
+  rv_q                         30       FADD_Q
+  rv_q_zfa                     7        FLEQ_Q
+  rv_q_zfhmin                  2        FCVT_H_Q
+  rv_s                         2        SFENCE_VMA
+  rv_sdext                     1        DRET
+  rv_smrnmi                    1        MNRET
+  rv_ssctr                     1        SCTRCLR
+  rv_svinval                   3        SFENCE_INVAL_IR
+  rv_svinval_h                 2        HINVAL_GVMA
+  rv_system                    2        MRET
+  rv_u                         1        URET
+  rv_v                         627      VAADD_VV
+  rv_zabha                     18       AMOADD_B
+  rv_zabha_zacas               2        AMOCAS_B
+  rv_zacas                     2        AMOCAS_D
+  rv_zalasr                    8        LB_AQ
+  rv_zawrs                     2        WRS_NTO
+  rv_zba                       3        SH1ADD
+  rv_zbb                       17       ANDN
+  rv_zbc                       3        CLMUL
+  rv_zbkb                      7        ANDN
+  rv_zbkc                      2        CLMUL
+  rv_zbkx                      2        XPERM4
+  rv_zbp                       1        XPERM16
+  rv_zbs                       4        BCLR
+  rv_zcb                       11       C_LBU
+  rv_zcmop                     1        C_MOP_N
+  rv_zcmp                      6        CM_MVA01S
+  rv_zcmt                      1        CM_JALT
+  rv_zfbfmin                   2        FCVT_BF16_S
+  rv_zfh                       22       FADD_H
+  rv_zfh_zfa                   7        FLEQ_H
+  rv_zfhmin                    6        FCVT_H_S
+  rv_zibi                      2        BEQI
+  rv_zicbo                     4        CBO_CLEAN
+  rv_zicfiss                   2        SSAMOSWAP_D
+  rv_zicond                    2        CZERO_EQZ
+  rv_zicsr                     6        CSRRC
+  rv_zifencei                  1        FENCE_I
+  rv_zimop                     2        MOP_R_N
+  rv_zk                        15       ANDN
+  rv_zkn                       15       ANDN
+  rv_zknh                      4        SHA256SIG0
+  rv_zkr                       1        CSRRAND
+  rv_zks                       15       ANDN
+  rv_zksed                     2        SM4ED
+  rv_zksh                      2        SM3P0
+  rv_zvabd                     5        VABD_VV
+  rv_zvbb                      16       VANDN_VV
+  rv_zvbc                      4        VCLMUL_VV
+  rv_zvfbdot32f                1        VFBDOT_VV
+  rv_zvfbfmin                  2        VFNCVTBF16_F_F_W
+  rv_zvfbfwma                  2        VFWMACCBF16_VF
+  rv_zvfofp4min                1        VFEXT_VF2
+  rv_zvfofp8min                3        VFNCVT_F_F_Q
+  rv_zvfqbdot8f                2        VFQBDOT_ALT_VV
+  rv_zvfqldot8f                2        VFQLDOT_ALT_VV
+  rv_zvfwbdot16bf              1        VFWBDOT_VV
+  rv_zvfwldot16bf              1        VFWLDOT_VV
+  rv_zvkg                      2        VGHSH_VV
+  rv_zvkn                      23       VAESDF_VS
+  rv_zvkned                    11       VAESDF_VS
+  rv_zvknha                    3        VSHA2CH_VV
+  rv_zvknhb                    3        VSHA2CH_VV
+  rv_zvks                      14       VANDN_VV
+  rv_zvksed                    3        VSM4K_VI
+  rv_zvksh                     2        VSM3C_VI
+  rv_zvqbdot8i                 2        VQBDOTS_VV
+  rv_zvqdotq                   7        VQDOT_VV
+  rv_zvqldot8i                 2        VQLDOTS_VV
+  rv_zvzip                     5        VPAIRE_VV
+  rv32_c                       1        C_JAL
+  rv32_c_f                     4        C_FLW
+  rv32_d_zfa                   2        FMVH_X_D
+  rv32_zk                      10       AES32DSI
+  rv32_zkn                     10       AES32DSI
+  rv32_zknd                    2        AES32DSI
+  rv32_zkne                    2        AES32ESI
+  rv32_zknh                    6        SHA512SIG0H
+  rv64_a                       11       AMOADD_D
+  rv64_c                       10       C_ADDIW
+  rv64_d                       6        FCVT_D_L
+  rv64_f                       4        FCVT_L_S
+  rv64_h                       3        HLV_D
+  rv64_i                       15       ADDIW
+  rv64_m                       5        DIVUW
+  rv64_q                       4        FCVT_L_Q
+  rv64_q_zfa                   2        FMVH_X_Q
+  rv64_zacas                   1        AMOCAS_Q
+  rv64_zba                     5        ADD_UW
+  rv64_zbb                     9        CLZW
+  rv64_zbkb                    5        PACKW
+  rv64_zbp                     5        GORCI
+  rv64_zbs                     4        BCLRI
+  rv64_zcb                     1        C_ZEXT_W
+  rv64_zfh                     4        FCVT_H_L
+  rv64_zk                      16       AES64DS
+  rv64_zkn                     16       AES64DS
+  rv64_zknd                    5        AES64DS
+  rv64_zkne                    4        AES64ES
+  rv64_zknh                    4        SHA512SIG0
+  rv64_zkr                     1        CSRRAND64
+  rv64_zks                     5        PACKW
+─────────────────────────────────────────────────────────────────
+  Total extensions: 114
+  Total instructions: 1343
+═════════════════════════════════════════════════════════════════
+
+─────────────────────────────────────────────────────────────────
+  Instructions belonging to MORE THAN ONE extension:
+─────────────────────────────────────────────────────────────────
+  AES32DSI             → rv32_zknd, rv32_zk, rv32_zkn
+  AES32DSMI            → rv32_zknd, rv32_zk, rv32_zkn
+  AES32ESI             → rv32_zkne, rv32_zk, rv32_zkn
+  AES32ESMI            → rv32_zkne, rv32_zk, rv32_zkn
+  AES64DS              → rv64_zknd, rv64_zkn, rv64_zk
+  AES64DSM             → rv64_zknd, rv64_zkn, rv64_zk
+  AES64ES              → rv64_zkne, rv64_zkn, rv64_zk
+  AES64ESM             → rv64_zkne, rv64_zkn, rv64_zk
+  AES64IM              → rv64_zknd, rv64_zkn, rv64_zk
+  AES64KS1I            → rv64_zknd, rv64_zkn, rv64_zkne, rv64_zk
+  AES64KS2             → rv64_zknd, rv64_zkn, rv64_zkne, rv64_zk
+  ANDN                 → rv_zbb, rv_zkn, rv_zks, rv_zk, rv_zbkb
+  CLMUL                → rv_zbc, rv_zkn, rv_zks, rv_zk, rv_zbkc
+  CLMULH               → rv_zbc, rv_zkn, rv_zks, rv_zk, rv_zbkc
+  ORN                  → rv_zbb, rv_zkn, rv_zks, rv_zk, rv_zbkb
+  PACK                 → rv_zbkb, rv_zkn, rv_zks, rv_zk
+  PACKH                → rv_zbkb, rv_zkn, rv_zks, rv_zk
+  PACKW                → rv64_zbkb, rv64_zks, rv64_zkn, rv64_zk
+  ROL                  → rv_zbb, rv_zkn, rv_zks, rv_zk, rv_zbkb
+  ROLW                 → rv64_zbb, rv64_zks, rv64_zkn, rv64_zk, rv64_zbkb
+  ROR                  → rv_zbb, rv_zkn, rv_zks, rv_zk, rv_zbkb
+  RORI                 → rv64_zbb, rv64_zks, rv64_zkn, rv64_zk, rv64_zbkb
+  RORIW                → rv64_zbb, rv64_zks, rv64_zkn, rv64_zk, rv64_zbkb
+  RORW                 → rv64_zbb, rv64_zks, rv64_zkn, rv64_zk, rv64_zbkb
+  SHA256SIG0           → rv_zknh, rv_zkn, rv_zk
+  SHA256SIG1           → rv_zknh, rv_zkn, rv_zk
+  SHA256SUM0           → rv_zknh, rv_zkn, rv_zk
+  SHA256SUM1           → rv_zknh, rv_zkn, rv_zk
+  SHA512SIG0           → rv64_zknh, rv64_zkn, rv64_zk
+  SHA512SIG0H          → rv32_zknh, rv32_zk, rv32_zkn
+  SHA512SIG0L          → rv32_zknh, rv32_zk, rv32_zkn
+  SHA512SIG1           → rv64_zknh, rv64_zkn, rv64_zk
+  SHA512SIG1H          → rv32_zknh, rv32_zk, rv32_zkn
+  SHA512SIG1L          → rv32_zknh, rv32_zk, rv32_zkn
+  SHA512SUM0           → rv64_zknh, rv64_zkn, rv64_zk
+  SHA512SUM0R          → rv32_zknh, rv32_zk, rv32_zkn
+  SHA512SUM1           → rv64_zknh, rv64_zkn, rv64_zk
+  SHA512SUM1R          → rv32_zknh, rv32_zk, rv32_zkn
+  SM3P0                → rv_zksh, rv_zks
+  SM3P1                → rv_zksh, rv_zks
+  SM4ED                → rv_zksed, rv_zks
+  SM4KS                → rv_zksed, rv_zks
+  VAESDF_VS            → rv_zvkned, rv_zvkn
+  VAESDF_VV            → rv_zvkned, rv_zvkn
+  VAESDM_VS            → rv_zvkned, rv_zvkn
+  VAESDM_VV            → rv_zvkned, rv_zvkn
+  VAESEF_VS            → rv_zvkned, rv_zvkn
+  VAESEF_VV            → rv_zvkned, rv_zvkn
+  VAESEM_VS            → rv_zvkned, rv_zvkn
+  VAESEM_VV            → rv_zvkned, rv_zvkn
+  VAESKF1_VI           → rv_zvkned, rv_zvkn
+  VAESKF2_VI           → rv_zvkned, rv_zvkn
+  VAESZ_VS             → rv_zvkned, rv_zvkn
+  VANDN_VV             → rv_zvbb, rv_zvks, rv_zvkn
+  VANDN_VX             → rv_zvbb, rv_zvks, rv_zvkn
+  VBREV8_V             → rv_zvbb, rv_zvks, rv_zvkn
+  VREV8_V              → rv_zvbb, rv_zvks, rv_zvkn
+  VROL_VV              → rv_zvbb, rv_zvks, rv_zvkn
+  VROL_VX              → rv_zvbb, rv_zvks, rv_zvkn
+  VROR_VI              → rv_zvbb, rv_zvks, rv_zvkn
+  VROR_VV              → rv_zvbb, rv_zvks, rv_zvkn
+  VROR_VX              → rv_zvbb, rv_zvks, rv_zvkn
+  VSHA2CH_VV           → rv_zvknha, rv_zvknhb, rv_zvkn
+  VSHA2CL_VV           → rv_zvknha, rv_zvknhb, rv_zvkn
+  VSHA2MS_VV           → rv_zvknha, rv_zvknhb, rv_zvkn
+  VSM3C_VI             → rv_zvksh, rv_zvks
+  VSM3ME_VV            → rv_zvksh, rv_zvks
+  VSM4K_VI             → rv_zvksed, rv_zvks
+  VSM4R_VS             → rv_zvksed, rv_zvks
+  VSM4R_VV             → rv_zvksed, rv_zvks
+  XNOR                 → rv_zbb, rv_zkn, rv_zks, rv_zk, rv_zbkb
+  XPERM4               → rv_zbkx, rv_zkn, rv_zks, rv_zk
+  XPERM8               → rv_zbkx, rv_zkn, rv_zks, rv_zk
+
+  Total: 73 instructions
+
+  Running Tier 2: Cross-Reference with ISA Manual...
+
+  ℹ ISA manual already cloned, pulling latest...
+═════════════════════════════════════════════════════════════════
+  TIER 2: Cross-Reference Report (instr_dict.json vs ISA Manual)
+═════════════════════════════════════════════════════════════════
+
+  ✓ MATCHED (in both sources): 52
+─────────────────────────────────────────────────────────────────
+  rv_zabha                  ↔  Zabha
+  rv_a                      ↔  A
+  rv_zacas                  ↔  Zacas
+  rv_zbb                    ↔  Zbb
+  rv_zkn                    ↔  Zkn
+  rv_zks                    ↔  Zks
+  rv_zbkb                   ↔  Zbkb
+  rv_zbs                    ↔  Zbs
+  rv_c                      ↔  C
+  rv_zcb                    ↔  Zcb
+  rv_zcmop                  ↔  Zcmop
+  rv_zbc                    ↔  Zbc
+  rv_zbkc                   ↔  Zbkc
+  rv_zcmt                   ↔  Zcmt
+  rv_zcmp                   ↔  Zcmp
+  rv_zicsr                  ↔  Zicsr
+  rv_zkr                    ↔  Zkr
+  rv_zicond                 ↔  Zicond
+  rv_m                      ↔  M
+  rv_d                      ↔  D
+  ... and 32 more
+
+  ✗ In instr_dict.json ONLY (not in manual): 62
+─────────────────────────────────────────────────────────────────
+  rv_i
+  rv64_zba
+  rv64_i
+  rv32_zknd
+  rv32_zk
+  rv32_zkn
+  rv32_zkne
+  rv64_zknd
+  rv64_zkn
+  rv64_zk
+  rv64_zkne
+  rv64_a
+  rv_zabha_zacas
+  rv64_zacas
+  rv_zk
+  ... and 47 more
+
+  ✗ In ISA Manual ONLY (not in instr_dict.json): 117
+─────────────────────────────────────────────────────────────────
+  Scheid
+  Zicntr
+  Sstc
+  Sv32
+  Sv39
+  Ssnpm
+  Zpm
+  Svpbmt
+  Svadu
+  Svade
+  Zicboz
+  Zero
+  Zicbom
+  Zicfilp
+  Ssdbltrp
+  ... and 102 more
+
+═════════════════════════════════════════════════════════════════
+  SUMMARY
+─────────────────────────────────────────────────────────────────
+  Matched:       52
+  JSON only:     62
+  Manual only:   117
+═════════════════════════════════════════════════════════════════
+
+  Running Tier 3: Shared Instruction Graph...
+═════════════════════════════════════════════════════════════════
+  TIER 3 BONUS: Extensions Sharing Instructions (Graph)
+═════════════════════════════════════════════════════════════════
+  Extension A            Extension B            Shared
+─────────────────────────────────────────────────────────────────
+  rv64_zk                rv64_zkn               16 ████████████████
+  rv_zk                  rv_zkn                 15 ███████████████
+  rv_zkn                 rv_zks                 11 ███████████
+  rv_zk                  rv_zks                 11 ███████████
+  rv_zvkn                rv_zvkned              11 ███████████
+  rv32_zk                rv32_zkn               10 ██████████
+  rv_zvbb                rv_zvks                9 █████████
+  rv_zvbb                rv_zvkn                9 █████████
+  rv_zvkn                rv_zvks                9 █████████
+  rv_zbkb                rv_zkn                 7 ███████
+  rv_zbkb                rv_zks                 7 ███████
+  rv_zbkb                rv_zk                  7 ███████
+  rv32_zk                rv32_zknh              6 ██████
+  rv32_zkn               rv32_zknh              6 ██████
+  rv64_zkn               rv64_zknd              5 █████
+  rv64_zk                rv64_zknd              5 █████
+  rv_zbb                 rv_zkn                 5 █████
+  rv_zbb                 rv_zks                 5 █████
+  rv_zbb                 rv_zk                  5 █████
+  rv_zbb                 rv_zbkb                5 █████
+  rv64_zbkb              rv64_zks               5 █████
+  rv64_zbkb              rv64_zkn               5 █████
+  rv64_zbkb              rv64_zk                5 █████
+  rv64_zkn               rv64_zks               5 █████
+  rv64_zk                rv64_zks               5 █████
+  rv64_zkn               rv64_zkne              4 ████
+  rv64_zk                rv64_zkne              4 ████
+  rv64_zbb               rv64_zks               4 ████
+  rv64_zbb               rv64_zkn               4 ████
+  rv64_zbb               rv64_zk                4 ████
+  rv64_zbb               rv64_zbkb              4 ████
+  rv_zkn                 rv_zknh                4 ████
+  rv_zk                  rv_zknh                4 ████
+  rv64_zkn               rv64_zknh              4 ████
+  rv64_zk                rv64_zknh              4 ████
+  rv_zvknha              rv_zvknhb              3 ███
+  rv_zvkn                rv_zvknha              3 ███
+  rv_zvkn                rv_zvknhb              3 ███
+  rv_zvks                rv_zvksed              3 ███
+  rv32_zk                rv32_zknd              2 ██
+  rv32_zkn               rv32_zknd              2 ██
+  rv32_zk                rv32_zkne              2 ██
+  rv32_zkn               rv32_zkne              2 ██
+  rv64_zknd              rv64_zkne              2 ██
+  rv_zbc                 rv_zkn                 2 ██
+  rv_zbc                 rv_zks                 2 ██
+  rv_zbc                 rv_zk                  2 ██
+  rv_zbc                 rv_zbkc                2 ██
+  rv_zbkc                rv_zkn                 2 ██
+  rv_zbkc                rv_zks                 2 ██
+  rv_zbkc                rv_zk                  2 ██
+  rv_zks                 rv_zksh                2 ██
+  rv_zks                 rv_zksed               2 ██
+  rv_zvks                rv_zvksh               2 ██
+  rv_zbkx                rv_zkn                 2 ██
+  rv_zbkx                rv_zks                 2 ██
+  rv_zbkx                rv_zk                  2 ██
+─────────────────────────────────────────────────────────────────
+  Total connected pairs: 57
+
