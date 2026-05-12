@@ -75,6 +75,24 @@ import fs from 'fs';
 const mockPath = path.join(__dirname, 'mock_instr_dict.json');
 fs.writeFileSync(mockPath, JSON.stringify(mockInstrDict, null, 2));
 
+function tryUnlink(filePath) {
+  try {
+    if (fs.existsSync(filePath)) fs.unlinkSync(filePath);
+  } catch {
+    // ignore cleanup errors
+  }
+}
+
+function cleanupMockFiles() {
+  tryUnlink(mockPath);
+}
+
+process.on('exit', cleanupMockFiles);
+process.on('SIGINT', () => {
+  cleanupMockFiles();
+  process.exit(1);
+});
+
 // ─────────────────────────────────────────────
 // TIER 1 TESTS
 // ─────────────────────────────────────────────
@@ -221,7 +239,7 @@ test('handles empty instr_dict gracefully', () => {
   const { extensionMap, multiExtensionInstrs } = parseInstrDict(emptyPath);
   assert.equal(extensionMap.size, 0, 'Empty dict = empty extensionMap');
   assert.equal(multiExtensionInstrs.length, 0, 'Empty dict = no multi-ext instrs');
-  fs.unlinkSync(emptyPath);
+  tryUnlink(emptyPath);
 });
 
 test('crossReference handles empty manual extensions', () => {
@@ -237,7 +255,7 @@ test('crossReference handles empty manual extensions', () => {
 // ─────────────────────────────────────────────
 
 // Cleanup mock files
-fs.unlinkSync(mockPath);
+cleanupMockFiles();
 
 console.log('\n' + '═'.repeat(65));
 console.log(`  Test Results: ${passed} passed, ${failed} failed`);
